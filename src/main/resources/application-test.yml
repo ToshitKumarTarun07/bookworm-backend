@@ -1,0 +1,10 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+bookworm:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-0123456789
+  scheduling:
+    enabled: false

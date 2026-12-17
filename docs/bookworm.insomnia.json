@@ -1,0 +1,1113 @@
+{
+    "_type":  "export",
+    "__export_format":  4,
+    "__export_date":  "2025-07-01T00:00:00.000Z",
+    "__export_source":  "bookworm",
+    "resources":  [
+                      {
+                          "parentId":  null,
+                          "name":  "Book Worm API",
+                          "_id":  "wrk_bookworm",
+                          "description":  "Customer journey order. Run Login first; the token is saved automatically.",
+                          "_type":  "workspace",
+                          "scope":  "collection"
+                      },
+                      {
+                          "data":  {
+                                       "baseUrl":  "http://localhost:8080/api/v1",
+                                       "token":  "{% response \u0027body\u0027, \u0027req_login\u0027, \u0027b64::JC5hY2Nlc3NUb2tlbg==::46b\u0027, \u0027when-expired\u0027, 3500 %}"
+                                   },
+                          "isPrivate":  false,
+                          "metaSortKey":  1700000000000,
+                          "name":  "Base Environment",
+                          "dataPropertyOrder":  {
+                                                    "\u0026":  [
+                                                                   "baseUrl",
+                                                                   "token"
+                                                               ]
+                                                },
+                          "parentId":  "wrk_bookworm",
+                          "_type":  "environment",
+                          "_id":  "env_base"
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "1. Auth",
+                          "_type":  "request_group",
+                          "_id":  "fld_auth",
+                          "metaSortKey":  1700000000001
+                      },
+                      {
+                          "_id":  "req_register",
+                          "_type":  "request",
+                          "parentId":  "fld_auth",
+                          "name":  "Register",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/auth/register",
+                          "metaSortKey":  1700000000002,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"email\":\"reader@example.com\",\"password\":\"S3cur3Pass!\",\"firstName\":\"Reader\",\"lastName\":\"One\",\"phone\":\"+919876543210\"}"
+                                   }
+                      },
+                      {
+                          "_id":  "req_login",
+                          "_type":  "request",
+                          "parentId":  "fld_auth",
+                          "name":  "Login (saves token)",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/auth/login",
+                          "metaSortKey":  1700000000003,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"email\":\"demo@bookworm.com\",\"password\":\"Demo@1234\"}"
+                                   }
+                      },
+                      {
+                          "_id":  "req_me",
+                          "_type":  "request",
+                          "parentId":  "fld_auth",
+                          "name":  "Get my profile",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/users/me",
+                          "metaSortKey":  1700000000004,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_me_put",
+                          "_type":  "request",
+                          "parentId":  "fld_auth",
+                          "name":  "Update my profile",
+                          "method":  "PUT",
+                          "url":  "{{ _.baseUrl }}/users/me",
+                          "metaSortKey":  1700000000005,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"firstName\":\"Demo\",\"lastName\":\"Customer\",\"phone\":\"+919000000002\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "2. Browse catalogue (public)",
+                          "_type":  "request_group",
+                          "_id":  "fld_browse",
+                          "metaSortKey":  1700000000006
+                      },
+                      {
+                          "_id":  "req_categories",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "List categories",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/categories",
+                          "metaSortKey":  1700000000007,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_books",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Search books",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books?q=minimalism\u0026sort=relevance\u0026page=0\u0026size=20",
+                          "metaSortKey":  1700000000008,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_books_filter",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Filter books (format, price, category)",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books?format=PAPERBACK\u0026minPrice=100\u0026maxPrice=400\u0026categoryId=7\u0026sort=price_asc",
+                          "metaSortKey":  1700000000009,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_book",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Book detail",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books/21",
+                          "metaSortKey":  1700000000010,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_related",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Related books",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books/21/related",
+                          "metaSortKey":  1700000000011,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_best",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Bestsellers this month",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books/sections/bestsellers",
+                          "metaSortKey":  1700000000012,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_new",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "New launches",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books/sections/new-launches",
+                          "metaSortKey":  1700000000013,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_authors",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "List authors",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/authors",
+                          "metaSortKey":  1700000000014,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_author",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Author detail",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/authors/7",
+                          "metaSortKey":  1700000000015,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_pubs",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "List publishers",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/publishers",
+                          "metaSortKey":  1700000000016,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_pub_books",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Publisher books",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/publishers/1/books",
+                          "metaSortKey":  1700000000017,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_reviews",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "List reviews",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/books/21/reviews",
+                          "metaSortKey":  1700000000018,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      },
+                      {
+                          "_id":  "req_recs",
+                          "_type":  "request",
+                          "parentId":  "fld_browse",
+                          "name":  "Recommendations",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/recommendations",
+                          "metaSortKey":  1700000000019,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "3. Reviews and wishlist",
+                          "_type":  "request_group",
+                          "_id":  "fld_social",
+                          "metaSortKey":  1700000000020
+                      },
+                      {
+                          "_id":  "req_review",
+                          "_type":  "request",
+                          "parentId":  "fld_social",
+                          "name":  "Post review",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/books/21/reviews",
+                          "metaSortKey":  1700000000021,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"rating\":5,\"comment\":\"Changed how I live.\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_wl_add",
+                          "_type":  "request",
+                          "parentId":  "fld_social",
+                          "name":  "Add to wishlist",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/wishlist/21",
+                          "metaSortKey":  1700000000022,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_wl",
+                          "_type":  "request",
+                          "parentId":  "fld_social",
+                          "name":  "List wishlist",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/wishlist",
+                          "metaSortKey":  1700000000023,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_wl_del",
+                          "_type":  "request",
+                          "parentId":  "fld_social",
+                          "name":  "Remove from wishlist",
+                          "method":  "DELETE",
+                          "url":  "{{ _.baseUrl }}/wishlist/21",
+                          "metaSortKey":  1700000000024,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "4. Cart",
+                          "_type":  "request_group",
+                          "_id":  "fld_cart",
+                          "metaSortKey":  1700000000025
+                      },
+                      {
+                          "_id":  "req_cart_add1",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Add Joy of Minimalism",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/cart/items",
+                          "metaSortKey":  1700000000026,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"bookId\":21,\"quantity\":1}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_cart_add2",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Add The Path to Success",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/cart/items",
+                          "metaSortKey":  1700000000027,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"bookId\":3,\"quantity\":1}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_cart",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "View cart",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/cart",
+                          "metaSortKey":  1700000000028,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_cart_qty",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Change quantity (0 removes)",
+                          "method":  "PATCH",
+                          "url":  "{{ _.baseUrl }}/cart/items/21",
+                          "metaSortKey":  1700000000029,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"quantity\":2}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_cart_del",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Remove item",
+                          "method":  "DELETE",
+                          "url":  "{{ _.baseUrl }}/cart/items/21",
+                          "metaSortKey":  1700000000030,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_coupon",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Apply coupon",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/cart/coupon",
+                          "metaSortKey":  1700000000031,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"code\":\"WELCOME10\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_coupon_del",
+                          "_type":  "request",
+                          "parentId":  "fld_cart",
+                          "name":  "Remove coupon",
+                          "method":  "DELETE",
+                          "url":  "{{ _.baseUrl }}/cart/coupon",
+                          "metaSortKey":  1700000000032,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "5. Delivery address",
+                          "_type":  "request_group",
+                          "_id":  "fld_addr",
+                          "metaSortKey":  1700000000033
+                      },
+                      {
+                          "_id":  "req_addr_list",
+                          "_type":  "request",
+                          "parentId":  "fld_addr",
+                          "name":  "List addresses",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/users/me/addresses",
+                          "metaSortKey":  1700000000034,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_addr_add",
+                          "_type":  "request",
+                          "parentId":  "fld_addr",
+                          "name":  "Add address",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/users/me/addresses",
+                          "metaSortKey":  1700000000035,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"firstName\":\"Demo\",\"lastName\":\"Customer\",\"line1\":\"12 MG Road\",\"line2\":\"Near City Park\",\"email\":\"demo@bookworm.com\",\"city\":\"Bengaluru\",\"state\":\"Karnataka\",\"pinCode\":\"560001\",\"country\":\"India\",\"phone\":\"+919000000002\",\"isDefault\":true}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_addr_put",
+                          "_type":  "request",
+                          "parentId":  "fld_addr",
+                          "name":  "Update address",
+                          "method":  "PUT",
+                          "url":  "{{ _.baseUrl }}/users/me/addresses/1",
+                          "metaSortKey":  1700000000036,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"firstName\":\"Demo\",\"lastName\":\"Customer\",\"line1\":\"14 MG Road\",\"city\":\"Bengaluru\",\"state\":\"Karnataka\",\"pinCode\":\"560001\",\"phone\":\"+919000000002\",\"isDefault\":true}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_addr_del",
+                          "_type":  "request",
+                          "parentId":  "fld_addr",
+                          "name":  "Delete address",
+                          "method":  "DELETE",
+                          "url":  "{{ _.baseUrl }}/users/me/addresses/1",
+                          "metaSortKey":  1700000000037,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_points",
+                          "_type":  "request",
+                          "parentId":  "fld_addr",
+                          "name":  "Gift points balance",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/users/me/gift-points",
+                          "metaSortKey":  1700000000038,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "6. Checkout, payment, orders",
+                          "_type":  "request_group",
+                          "_id":  "fld_order",
+                          "metaSortKey":  1700000000039
+                      },
+                      {
+                          "_id":  "req_order",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Place order",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders",
+                          "metaSortKey":  1700000000040,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"addressId\":1,\"giftPointsToRedeem\":0}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_pay_upi",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Pay by UPI",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/payments",
+                          "metaSortKey":  1700000000041,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          },
+                                          {
+                                              "value":  "demo-key-1",
+                                              "name":  "Idempotency-Key"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"method\":\"UPI\",\"upiId\":\"reader@okbank\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_pay_card",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Pay by credit card",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/payments",
+                          "metaSortKey":  1700000000042,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"method\":\"CREDIT_CARD\",\"cardNumber\":\"4242424242424242\",\"nameOnCard\":\"Demo Customer\",\"expiry\":\"12/30\",\"cvv\":\"123\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_pay_debit",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Pay by debit card",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/payments",
+                          "metaSortKey":  1700000000043,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"method\":\"DEBIT_CARD\",\"cardNumber\":\"5555555555554444\",\"nameOnCard\":\"Demo Customer\",\"expiry\":\"12/30\",\"cvv\":\"123\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_pay_wallet",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Pay by wallet",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/payments",
+                          "metaSortKey":  1700000000044,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"method\":\"WALLET\",\"walletId\":\"9000000002\"}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_payments",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "List payments for order",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/orders/1/payments",
+                          "metaSortKey":  1700000000045,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_orders",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Order history",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/orders?page=0\u0026size=10",
+                          "metaSortKey":  1700000000046,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_order_get",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Order detail / confirmation",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/orders/1",
+                          "metaSortKey":  1700000000047,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_ship",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Shipment status",
+                          "method":  "GET",
+                          "url":  "{{ _.baseUrl }}/orders/1/shipment",
+                          "metaSortKey":  1700000000048,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_buy_again",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Buy again",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/buy-again",
+                          "metaSortKey":  1700000000049,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_cancel",
+                          "_type":  "request",
+                          "parentId":  "fld_order",
+                          "name":  "Cancel order (within 48h)",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/orders/1/cancel",
+                          "metaSortKey":  1700000000050,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "7. Admin (login as admin@bookworm.com / Admin@123 first)",
+                          "_type":  "request_group",
+                          "_id":  "fld_admin",
+                          "metaSortKey":  1700000000051
+                      },
+                      {
+                          "_id":  "req_admin_login",
+                          "_type":  "request",
+                          "parentId":  "fld_admin",
+                          "name":  "Admin login",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/auth/login",
+                          "metaSortKey":  1700000000052,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"email\":\"admin@bookworm.com\",\"password\":\"Admin@123\"}"
+                                   }
+                      },
+                      {
+                          "_id":  "req_book_create",
+                          "_type":  "request",
+                          "parentId":  "fld_admin",
+                          "name":  "Create book",
+                          "method":  "POST",
+                          "url":  "{{ _.baseUrl }}/books",
+                          "metaSortKey":  1700000000053,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"isbn\":\"9789999999991\",\"title\":\"New Book\",\"description\":\"Short blurb\",\"format\":\"PAPERBACK\",\"price\":199,\"stock\":25,\"publishedDate\":\"2025-07-01\",\"deliveryDays\":3,\"categoryId\":7,\"authorId\":7,\"publisherId\":1,\"tags\":[\"Non-fiction\",\"Self-Help\"]}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_book_put",
+                          "_type":  "request",
+                          "parentId":  "fld_admin",
+                          "name":  "Update book",
+                          "method":  "PUT",
+                          "url":  "{{ _.baseUrl }}/books/31",
+                          "metaSortKey":  1700000000054,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"isbn\":\"9789999999991\",\"title\":\"New Book (2nd ed)\",\"description\":\"Short blurb\",\"format\":\"PAPERBACK\",\"price\":219,\"stock\":25,\"publishedDate\":\"2025-07-01\",\"categoryId\":7,\"authorId\":7,\"publisherId\":1}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_book_stock",
+                          "_type":  "request",
+                          "parentId":  "fld_admin",
+                          "name":  "Update stock",
+                          "method":  "PATCH",
+                          "url":  "{{ _.baseUrl }}/books/31/stock",
+                          "metaSortKey":  1700000000055,
+                          "headers":  [
+                                          {
+                                              "value":  "application/json",
+                                              "name":  "Content-Type"
+                                          }
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "body":  {
+                                       "mimeType":  "application/json",
+                                       "text":  "{\"stock\":40}"
+                                   },
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "_id":  "req_book_del",
+                          "_type":  "request",
+                          "parentId":  "fld_admin",
+                          "name":  "Delete book",
+                          "method":  "DELETE",
+                          "url":  "{{ _.baseUrl }}/books/31",
+                          "metaSortKey":  1700000000056,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ],
+                          "authentication":  {
+                                                 "token":  "{{ _.token }}",
+                                                 "type":  "bearer"
+                                             }
+                      },
+                      {
+                          "parentId":  "wrk_bookworm",
+                          "name":  "8. Health",
+                          "_type":  "request_group",
+                          "_id":  "fld_health",
+                          "metaSortKey":  1700000000057
+                      },
+                      {
+                          "_id":  "req_health",
+                          "_type":  "request",
+                          "parentId":  "fld_health",
+                          "name":  "Health",
+                          "method":  "GET",
+                          "url":  "http://localhost:8080/actuator/health",
+                          "metaSortKey":  1700000000058,
+                          "headers":  [
+
+                                      ],
+                          "parameters":  [
+
+                                         ]
+                      }
+                  ]
+}

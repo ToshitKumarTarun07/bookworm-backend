@@ -1,0 +1,13 @@
+target/
+.tools/
+.env
+*.log
+.idea/
+*.iml
+.vscode/
+.bob/
+.DS_Store
+.local-db/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
